@@ -1,0 +1,510 @@
+/*
+ * Minimal custom style entry point for MyST book-theme overrides.
+ * Keep this file small until the load path is verified in local and CI builds.
+ */
+
+/* ─── Brill font ──────────────────────────────────────────────────────────────
+ * Paths are relative to this file's location in the build output.
+ * If fonts fail to load, switch to absolute paths: /assets/fonts/Brill-*.ttf
+ * ─────────────────────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Brill';
+  src: url('../assets/fonts/Brill-Roman.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Brill';
+  src: url('../assets/fonts/Brill-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Brill';
+  src: url('../assets/fonts/Brill-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Brill';
+  src: url('../assets/fonts/Brill-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Haffer';
+  src: url('../assets/fonts/Haffer-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Haffer';
+  src: url('../assets/fonts/Haffer-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Haffer';
+  src: url('../assets/fonts/Haffer-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --custom-style-loaded: 1;
+}
+
+body {
+  background-color: #FAFAF5;
+  text-underline-offset: 0.15em;
+}
+
+main,
+article {
+  background-color: #FAFAF5;
+}
+
+/* ─── Paragraph body text — DGB design system ────────────────────────────── */
+p {
+  color: rgb(0, 40, 80);
+  font-family: Brill, serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  text-align: start;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   DGB Layout — structural overrides to match Figma node 385:4478
+   "D2HC Digital Book"
+
+   Figma structure (top → bottom, 1440px canvas):
+     nav             full-width, 69px  — logo + centre nav + user controls
+     BlogTitle       full-width hero section, 200px
+     Section-Content [left ~876px content] + [right ~320px chapter nav]
+     Footer          full-width
+
+   MyST book-theme structure:
+     myst-top-nav    full-width, 60px
+     myst-primary-sidebar  LEFT fixed TOC, col-margin-left (page/body-start)
+     main article    centered body column
+     right outline   in-page headings, col-margin-right (body-end/page-end)
+
+   Changes implemented below:
+     A  Move primary sidebar: left (page/body-start) → right (body-end/screen-end)
+     B  Extend article body elements leftward to fill the vacated left column
+     C  Style the frontmatter block as a full-width hero to match BlogTitle zone
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ─── A. Sidebar: scrolls with page, sticky within content ────────────────
+ *
+ * Outer → position:absolute so the sidebar is part of the document flow and
+ * scrolls with the page (not fixed to the viewport).
+ * top:60px (nav height), bottom:0, right varies by breakpoint. Height spans
+ * the full document so the inner sticky has room to operate.
+ *
+ * Inner → position:sticky so it stays visible once you scroll past the hero.
+ * margin-top:13rem positions it below the hero on page load; once the user
+ * scrolls far enough the sticky kicks in and keeps it in view.
+ * ─────────────────────────────────────────────────────────────────────────── */
+@media (min-width: 1024px) {
+  .myst-primary-sidebar {
+    position: absolute !important;
+    top: 60px !important;
+    right: 20px !important;
+    left: auto !important;
+    bottom: 0 !important;
+    width: 240px !important;
+    height: auto !important;
+    display: block !important;
+    overflow: visible !important;
+    pointer-events: none !important;
+    z-index: 10;
+  }
+
+  .myst-primary-sidebar .myst-primary-sidebar-pointer {
+    display: flex !important;
+    position: sticky !important;
+    top: calc(60px + 1rem) !important;
+    margin-top: 13rem !important;
+    right: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    max-width: none;
+    max-height: calc(100vh - 60px - 1rem);
+    overflow-y: auto;
+    grid-column: auto !important;
+    background-color: #FAFAF5;
+    pointer-events: auto !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  .myst-primary-sidebar {
+    right: 80px !important;
+    width: 320px !important;
+  }
+}
+
+/* ─── D. Right chapter navigation styling from Figma node 401:17836 ─────── */
+.myst-primary-sidebar .myst-primary-sidebar-nav {
+  background-color: #FAFAF5;
+  padding-top: 0;
+  padding-left: 24px;
+}
+
+.myst-primary-sidebar .myst-primary-sidebar-toc {
+  margin-left: 0;
+  margin-right: 0;
+  max-width: 100%;
+}
+
+.myst-primary-sidebar .myst-toc {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 320px;
+  padding-left: 0;
+  padding-right: 0;
+  color: #002850;
+  background-color: #FAFAF5;
+  font-family: Haffer, Arial, sans-serif;
+  counter-reset: chapter-counter;
+}
+
+.myst-primary-sidebar .myst-toc::before {
+  content: "Chapters in this Book";
+  display: block;
+  padding: 24px 8px 12px;
+  color: #002850;
+  font-family: Haffer, Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+}
+
+.myst-primary-sidebar .myst-toc-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 12px 8px;
+  border-bottom: 1px solid #E1DCCD;
+  border-radius: 0;
+  color: #0059DE;
+  font-family: Haffer, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: normal;
+  counter-increment: chapter-counter;
+}
+
+.myst-primary-sidebar .myst-toc-item::after {
+  content: counter(chapter-counter);
+  color: #002850;
+  font-family: Haffer, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.myst-primary-sidebar .myst-toc-item:first-child {
+  padding-top: 0;
+}
+
+.myst-primary-sidebar .myst-toc-item:hover,
+.myst-primary-sidebar .myst-toc-item:focus-visible {
+  color: #0059DE;
+  background-color: #F5F4EF;
+  text-decoration: none;
+}
+
+.myst-primary-sidebar .myst-toc-item.font-bold {
+  color: #002850;
+  font-weight: 500;
+}
+
+/* ─── B. Extend article body elements leftward ─────────────────────────────
+ *
+ * With the sidebar gone from the left, the area from page-inset-start to
+ * body-start is empty. Extend the frontmatter block, in-page headings,
+ * paragraphs, lists, and footer navigation to start at page-inset-start
+ * (the former left sidebar column edge) while still ending at body-end.
+ *
+ * col-margin-right and col-screen elements are excluded to preserve
+ * right-floated asides and full-bleed figures.
+ * ─────────────────────────────────────────────────────────────────────────── */
+@media (min-width: 1024px) {
+  main article > .myst-fm-block,
+  main article > h1,
+  main article > h2,
+  main article > h3,
+  main article > h4,
+  main article > h5,
+  main article > h6,
+  main article > p,
+  main article > ul,
+  main article > ol,
+  main article > blockquote,
+  main article > pre,
+  main article > .myst-footer-links,
+  main article > .myst-backmatter-parts {
+    padding-right: 80px;
+  }
+}
+
+@media (min-width: 1280px) {
+  main article > .myst-fm-block,
+  main article > h1,
+  main article > h2,
+  main article > h3,
+  main article > h4,
+  main article > h5,
+  main article > h6,
+  main article > p,
+  main article > ul,
+  main article > ol,
+  main article > blockquote,
+  main article > pre,
+  main article > .myst-footer-links,
+  main article > .myst-backmatter-parts {
+    grid-column: page-inset-start / body-end !important;
+    padding-right: 80px;
+  }
+}
+
+/* ─── C. Align frontmatter with article content ────────────────────────────
+ *
+ * Keep the title, author/date block, divider, and body text on the same
+ * left edge. The right rail is already occupied by the chapter navigation.
+ * ─────────────────────────────────────────────────────────────────────────── */
+.myst-fm-block {
+  grid-column: page-inset-start / body-end !important;
+  position: relative;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 13rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(0, 40, 80, 0.12);
+}
+
+.myst-fm-block::before {
+  content: "Digital Publishing with Jupyter Book";
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding-top: 4rem;
+  min-height: 10rem;
+  color: #002850;
+  background-color: #D1E3FF;
+  box-shadow: 50vw 0 0 #D1E3FF, -50vw 0 0 #D1E3FF;
+  font-family: Haffer, Arial, sans-serif;
+  font-size: 32px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 40px;
+}
+
+.myst-fm-block::after {
+  content: "DGB";
+  position: absolute;
+  top: calc(4rem + 48px);
+  left: 0;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 4px 12px;
+  border: 1px solid #002850;
+  border-radius: 160px;
+  color: #002850;
+  font-family: Haffer, Arial, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.myst-fm-block .myst-fm-block-header::before {
+  content: "›  Digital Monographs in Scholarly Publishing";
+  position: absolute;
+  top: calc(4rem + 48px);
+  left: 68px;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  color: #002850;
+  font-family: Haffer, Arial, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+/* Hide the legacy landing-page margin image now that the TOC occupies the right rail. */
+main article > .myst-aside.col-margin-right:has(> img[data-canonical-url^="data:image/"]) {
+  display: none !important;
+}
+
+/* ─── Quick Links + Metrics component ─────────────────────────────────────── */
+.dgb-quickmetrics {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 32px;
+  margin-bottom: 32px;
+}
+
+.dgb-quicklinks,
+.dgb-metrics-box {
+  background-color: #D1E3FF;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.dgb-box-title {
+  padding: 12px 20px 0;
+  color: #002850;
+  font-family: Haffer, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.dgb-quicklinks-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  padding: 8px 20px 12px;
+  align-items: center;
+}
+
+.dgb-quicklink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #002850;
+  font-family: Haffer, Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.dgb-quicklink:hover {
+  text-decoration: underline;
+  color: #002850;
+}
+
+.dgb-quicklink svg {
+  flex-shrink: 0;
+}
+
+.dgb-metrics-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 8px;
+  padding: 8px 20px 16px;
+  align-items: flex-end;
+}
+
+.dgb-metrics-items {
+  display: flex;
+  flex: 1 0 0;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  min-width: 200px;
+}
+
+.dgb-metric-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: none;
+}
+
+.dgb-metric-icon {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #002850;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dgb-metric-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.dgb-metric-value {
+  color: #002850;
+  font-family: Haffer, Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.dgb-metric-label {
+  color: #002850;
+  font-family: Haffer, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.dgb-metrics-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #002850;
+  font-family: Haffer, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  padding-left: 12px;
+  white-space: nowrap;
+  align-self: flex-end;
+}

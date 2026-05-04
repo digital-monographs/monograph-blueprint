@@ -20,5 +20,7 @@ project:
 site:
   options:
     folders: true
+    style: styles/main.css
+    hide_outline: true
   template: book-theme
 version: 1
