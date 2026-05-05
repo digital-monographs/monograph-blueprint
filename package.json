@@ -6,7 +6,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "myst start",
-    "build": "sed -i -e 's|src=\"assets|src=\"..\/assets|g' 04_interactivity_in_docx.md && BASE_URL=/monograph-blueprint myst build --html && cp -r ./assets _build/html/assets",
+    "clean-all": "myst clean --all",
+    "build": "sed -i -e 's|src=\"assets|src=\"../assets|g' 04_interactivity_in_docx.md && BASE_URL=/monograph-blueprint myst build --html && cp -r ./assets _build/html/assets",
     "init-gh-pages": "myst init --gh-pages"
   },
   "author": "",
