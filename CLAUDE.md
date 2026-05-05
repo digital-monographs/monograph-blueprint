@@ -146,3 +146,4 @@ Use this command when you want Claude to follow the current project instructions
 ```bash
 claude -p "Read CLAUDE.md and follow its project instructions. Analyze this repository for the current design-system workstream. Cover project structure, theme system, styling entry points, proposed styles/fonts folder structure, font integration plan, layout/template override points, safe customization strategy, and risks. Separate verified facts from assumptions, reference file paths precisely, and do not implement UI changes yet."
 ```
+Sug

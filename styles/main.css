@@ -70,11 +70,16 @@
 body {
   background-color: #FAFAF5;
   text-underline-offset: 0.15em;
+  color: #002850;
 }
 
 main,
 article {
   background-color: #FAFAF5;
+}
+
+h1, span {
+  color: #002850;
 }
 
 /* ─── Paragraph body text — DGB design system ────────────────────────────── */
@@ -269,7 +274,9 @@ p {
   main article > blockquote,
   main article > pre,
   main article > .myst-footer-links,
-  main article > .myst-backmatter-parts {
+  main article > .myst-backmatter-parts,
+  main article > .dgb-product-essentials,
+  main article > .dgb-quickmetrics {
     padding-right: 80px;
   }
 }
@@ -288,7 +295,9 @@ p {
   main article > blockquote,
   main article > pre,
   main article > .myst-footer-links,
-  main article > .myst-backmatter-parts {
+  main article > .myst-backmatter-parts,
+  main article > .dgb-product-essentials,
+  main article > .dgb-quickmetrics {
     grid-column: page-inset-start / body-end !important;
     padding-right: 80px;
   }
@@ -368,9 +377,136 @@ p {
   white-space: nowrap;
 }
 
+main article:has(> .dgb-product-essentials) > .myst-fm-block {
+  padding-bottom: 0;
+  border-bottom: 0;
+  margin-bottom: 0;
+}
+
+main article:has(> .dgb-product-essentials) .myst-fm-block-title,
+main article:has(> .dgb-product-essentials) .myst-fm-authors-affiliations,
+main article:has(> .dgb-product-essentials) .myst-fm-block-date-doi,
+main article:has(> .dgb-product-essentials) .myst-fm-block-badges,
+main article:has(> .dgb-product-essentials) .myst-fm-downloads-dropdown {
+  display: none !important;
+}
+
 /* Hide the legacy landing-page margin image now that the TOC occupies the right rail. */
 main article > .myst-aside.col-margin-right:has(> img[data-canonical-url^="data:image/"]) {
   display: none !important;
+}
+
+/* ─── Product essentials block ────────────────────────────────────────────── */
+.dgb-product-essentials {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  margin-top: 40px;
+  margin-bottom: 32px;
+}
+
+.dgb-product-cover {
+  display: block;
+  width: 220px;
+  height: auto;
+}
+
+.dgb-product-copy {
+  padding-top: 0;
+}
+
+.dgb-product-title {
+  margin: 0 0 20px;
+  color: #002850;
+  font-family: Haffer, Arial, sans-serif;
+  font-size: 32px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 40px;
+}
+
+.dgb-product-meta {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  color: #002850;
+  font-family: Haffer, Arial, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  line-height: 20px;
+}
+
+.dgb-product-meta div {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+}
+
+.dgb-meta-label {
+  font-weight: 600;
+}
+
+.dgb-meta-value {
+  font-weight: 400;
+}
+
+@media (max-width: 720px) {
+  .dgb-product-essentials {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .dgb-product-copy {
+    padding-top: 0;
+  }
+}
+
+/* ─── Sidebar search ──────────────────────────────────────────────────────── */
+.dgb-sidebar-search {
+  padding: 0 8px 16px;
+}
+
+.dgb-sidebar-search-title {
+  color: #002850;
+  font-family: Haffer, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 24px;
+  margin: 0 0 8px;
+}
+
+.dgb-sidebar-search-field {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 60px;
+  background: #E1DCCD;
+  border: none;
+  border-radius: 160px;
+  padding: 0 0 0 24px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.dgb-sidebar-search-placeholder {
+  flex: 1;
+  color: #002850;
+  font-family: Haffer, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  text-align: left;
+}
+
+.dgb-sidebar-search-icon {
+  width: 60px;
+  height: 60px;
+  background: #E1DCCD;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 /* ─── Quick Links + Metrics component ─────────────────────────────────────── */
@@ -457,13 +593,6 @@ main article > .myst-aside.col-margin-right:has(> img[data-canonical-url^="data:
 }
 
 .dgb-metric-icon {
-  width: 48px;
-  height: 48px;
-  border: 1px solid #002850;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   flex-shrink: 0;
 }
 
