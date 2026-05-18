@@ -146,7 +146,7 @@ p {
     display: flex !important;
     position: sticky !important;
     top: calc(60px + 1rem) !important;
-    margin-top: 13rem !important;
+    margin-top: 16rem !important;
     right: auto !important;
     left: auto !important;
     width: 100% !important;
@@ -202,36 +202,35 @@ p {
   line-height: 32px;
 }
 
+/* Chapter rows = "section title" style: #1. Chapter, Haffer Regular 20, #002850. */
 .myst-primary-sidebar .myst-toc-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 20px;
+  display: block;
   box-sizing: border-box;
   width: 100%;
   margin: 0;
-  padding: 12px 8px;
-  border-bottom: 1px solid #E1DCCD;
+  padding: 24px 8px 12px;
+  border: 0;
   border-radius: 0;
-  color: #0059DE;
+  color: #002850;
   font-family: Haffer, Arial, sans-serif;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 20px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
   text-decoration: none;
   white-space: normal;
+}
+
+.myst-primary-sidebar .myst-toc-item:not(.dgb-toc-subitem) {
   counter-increment: chapter-counter;
+  counter-reset: section-counter;
+}
+
+.myst-primary-sidebar .myst-toc-item:not(.dgb-toc-subitem)::before {
+  content: "#" counter(chapter-counter) ". ";
 }
 
 .myst-primary-sidebar .myst-toc-item::after {
-  content: counter(chapter-counter);
-  color: #002850;
-  font-family: Haffer, Arial, sans-serif;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 20px;
-  flex-shrink: 0;
-  white-space: nowrap;
+  content: none;
 }
 
 .myst-primary-sidebar .myst-toc-item:first-child {
@@ -240,7 +239,7 @@ p {
 
 .myst-primary-sidebar .myst-toc-item:hover,
 .myst-primary-sidebar .myst-toc-item:focus-visible {
-  color: #0059DE;
+  color: #002850;
   background-color: #F5F4EF;
   text-decoration: none;
 }
@@ -248,6 +247,45 @@ p {
 .myst-primary-sidebar .myst-toc-item.font-bold {
   color: #002850;
   font-weight: 500;
+}
+
+/* Sub-items = chapter h2 headings: 1.1. Subtitle, Haffer Medium 16, cobalt. */
+.myst-primary-sidebar .myst-toc-item.dgb-toc-subitem {
+  padding: 12px 8px;
+  border-bottom: 1px solid #E1DCCD;
+  color: #0059DE;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  counter-increment: section-counter;
+}
+
+.myst-primary-sidebar .myst-toc-item.dgb-toc-subitem::before {
+  content: counter(chapter-counter) "." counter(section-counter) ". ";
+}
+
+.myst-primary-sidebar .myst-toc-item.dgb-toc-subitem:hover,
+.myst-primary-sidebar .myst-toc-item.dgb-toc-subitem:focus-visible {
+  color: #0059DE;
+  background-color: #F5F4EF;
+}
+
+/* ─── Footer prev/next page links ──────────────────────────────────────────
+ * Cobalt-subtle fill, no border, no shadow.
+ * ─────────────────────────────────────────────────────────────────────────── */
+.myst-footer-link {
+  background-color: #E5F0FF;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #002850;
+}
+
+.myst-footer-link:hover,
+.myst-footer-link:focus-visible {
+  background-color: #D1E3FF;
+  color: #002850;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 
 /* ─── B. Extend article body elements leftward ─────────────────────────────

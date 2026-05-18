@@ -23,33 +23,4 @@ site:
     style: styles/main.css
     hide_outline: true
   template: book-theme
-  parts:
-    - id: footer
-      value: |
-        <script>
-        (function () {
-          function insertSearch() {
-            var sidebar = document.querySelector('.myst-primary-sidebar');
-            if (!sidebar || document.querySelector('.dgb-sidebar-search')) return;
-            var toc = sidebar.querySelector('.myst-toc');
-            if (!toc) return;
-            var div = document.createElement('div');
-            div.className = 'dgb-sidebar-search';
-            div.innerHTML =
-              '<p class="dgb-sidebar-search-title">Search the contents of this book</p>' +
-              '<button type="button" class="dgb-sidebar-search-field" onclick="var b=document.querySelector(\'button[aria-controls]\');if(b)b.click()">' +
-                '<span class="dgb-sidebar-search-placeholder">Search book</span>' +
-                '<span class="dgb-sidebar-search-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7" stroke="#002850" stroke-width="1.5"/><path d="M16.5 16.5L21 21" stroke="#002850" stroke-width="1.5" stroke-linecap="round"/></svg></span>' +
-              '</button>';
-            toc.parentNode.insertBefore(div, toc);
-          }
-          var observer = new MutationObserver(function () {
-            if (document.querySelector('.myst-primary-sidebar .myst-toc')) {
-              observer.disconnect();
-              setTimeout(insertSearch, 50);
-            }
-          });
-          observer.observe(document.body, { childList: true, subtree: true });
-        })();
-        </script>
 version: 1

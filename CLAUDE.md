@@ -15,7 +15,7 @@ npm run dev
 
 # Build static HTML for deployment
 npm run build
-# Equivalent to: sed -i -e 's|src="assets|src="../assets|g' 04_interactivity_in_docx.md && BASE_URL=/monograph-blueprint myst build --html && cp -r ./assets _build/html/assets
+# Pipeline: sed (iframe paths) → myst build --html → cp assets → node _plugins/inject-subnav.mjs
 
 # Serve the built site locally
 npx serve _build/html
@@ -23,6 +23,32 @@ npx serve _build/html
 # Initialize GitHub Pages CI (one-time setup)
 npm run init-gh-pages
 ```
+
+### Sub-navigation injection (`_plugins/inject-subnav.mjs`)
+
+The right-side chapter nav shows each chapter's `<h2>`/`<h3>` section headings as
+nested sub-items (Figma `1.1. …` style). MyST sanitizes `<script>` tags from any
+markdown content (`parts.footer`, body HTML, `:::{raw}` directives), so the
+required JS cannot be authored through the normal content path.
+
+**How it works:** `_plugins/inject-subnav.mjs` runs as the last step of
+`npm run build`. It walks `_build/html/`, extracts the shallowest heading level
+present in each chapter's `<article>` (h2 if any, else h3), and writes a
+`<script>` block before `</body>` of every page containing:
+
+1. `window.__DGB_SUBNAV = { "<slug>": [{ id, text }, ...], ... }` — the heading map
+2. A small runtime that finds the chapter `<a class="myst-toc-item">` links and
+   inserts `<a class="myst-toc-item dgb-toc-subitem">` siblings under each.
+
+Sub-item styling lives in [styles/main.css](styles/main.css) under `.dgb-toc-subitem`.
+
+**Limitation:** sub-items only appear in the **production build**, not in
+`npm run dev`. To preview them locally:
+```bash
+npm run build && npx serve _build/html
+```
+
+**Re-running** the script is safe — it strips and replaces any prior injection.
 
 **Note:** The `sed` command in `npm run build` may not work on macOS. Apply the iframe src fix manually if needed:
 ```bash
@@ -146,4 +172,3 @@ Use this command when you want Claude to follow the current project instructions
 ```bash
 claude -p "Read CLAUDE.md and follow its project instructions. Analyze this repository for the current design-system workstream. Cover project structure, theme system, styling entry points, proposed styles/fonts folder structure, font integration plan, layout/template override points, safe customization strategy, and risks. Separate verified facts from assumptions, reference file paths precisely, and do not implement UI changes yet."
 ```
-Sug
