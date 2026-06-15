@@ -182,8 +182,8 @@ p {
   .myst-primary-sidebar {
     position: absolute !important;
     top: 60px !important;
-    right: 20px !important;
-    left: auto !important;
+    left: 20px !important;
+    right: auto !important;
     bottom: 0 !important;
     width: 240px !important;
     height: auto !important;
@@ -215,7 +215,7 @@ p {
 
 @media (min-width: 1280px) {
   .myst-primary-sidebar {
-    right: 80px !important;
+    left: 80px !important;
     width: 320px !important;
   }
 }
@@ -385,16 +385,23 @@ p {
 /* ─── Built-in page outline: current-page heading links ─────────────────── */
 @media (min-width: 1024px) {
   .myst-outline-section {
+    /* Start level with the left "Chapter Navigation" (body-text line; build
+     * refines to the exact divider via alignNav), then stick below the header
+     * as the page scrolls. */
+    position: sticky !important;
+    top: 80px !important;
     padding-top: 0 !important;
     margin-left: 24px !important;
+    margin-top: 19rem !important;
     z-index: 11;
   }
 }
 
 .myst-outline {
+  position: static !important;
   max-width: 280px;
-  max-height: calc(42vh - 2rem);
-  overflow-y: auto;
+  max-height: none;
+  overflow: visible;
   padding-top: 16px;
   border-top: 1px solid #E1DCCD;
   color: #002850;
@@ -521,7 +528,7 @@ p {
   main article > .myst-backmatter-parts,
   main article > .dgb-product-essentials,
   main article > .dgb-quickmetrics {
-    padding-right: 80px;
+    padding-left: 80px;
   }
 }
 
@@ -542,9 +549,18 @@ p {
   main article > .myst-backmatter-parts,
   main article > .dgb-product-essentials,
   main article > .dgb-quickmetrics {
-    grid-column: page-inset-start / body-end !important;
-    padding-right: 80px;
+    grid-column: body-start / body-end !important;
+    padding-left: 80px;
   }
+}
+
+/* The hero block and the footer prev/next row span into the right margin (they
+ * sit above/below the content outline, so no overlap). The hero gets a gap-free
+ * full-bleed band; the footer regains room for both links side by side. Body
+ * text stays at body-end (rule above) to leave room for the outline. */
+main article > .myst-fm-block,
+main article > .myst-footer-links {
+  grid-column: body-start / page-inset-end !important;
 }
 
 /* ─── C. Align frontmatter with article content ────────────────────────────
@@ -553,7 +569,7 @@ p {
  * left edge. The right rail is already occupied by the chapter navigation.
  * ─────────────────────────────────────────────────────────────────────────── */
 .myst-fm-block {
-  grid-column: page-inset-start / body-end !important;
+  grid-column: body-start / body-end !important;
   position: relative;
   padding-left: 0;
   padding-right: 0;

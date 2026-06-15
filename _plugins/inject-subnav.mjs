@@ -119,11 +119,17 @@ const RUNTIME = `
     if (!outer || !pointer || !fm || outer.offsetParent === null) return;
     var m = fm.getBoundingClientRect().bottom - outer.getBoundingClientRect().top;
     if (m > 0) pointer.style.setProperty('margin-top', m + 'px', 'important');
+    // Align the right-side content outline to the same divider line. The outline
+    // cell and the sidebar both start ~60px (below the static header), so the
+    // same offset aligns them — and reusing m avoids re-measuring a sticky node.
+    var outline = document.querySelector('.myst-outline-section');
+    if (outline && m > 0) outline.style.setProperty('margin-top', m + 'px', 'important');
   }
   function attach() {
     attachBreadcrumb();
     attachSidebarSearch();
-    attachInChapter();
+    // attachInChapter();  // left-nav branch: content nav uses the right-side
+    //                        built-in outline (hide_outline:false) instead.
     alignNav();
   }
   new MutationObserver(attach).observe(document.body, { childList: true, subtree: true });

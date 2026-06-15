@@ -24,7 +24,7 @@ site:
     logo_url: https://www.degruyterbrill.com/
     logo_alt: De Gruyter Brill
     style: styles/main.css
-    hide_outline: true
+    hide_outline: false
     hide_search: false
   parts:
     footer: |
