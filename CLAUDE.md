@@ -9,41 +9,67 @@ This is a **Jupyter Book v2 (MyST)** monograph — a static website built from `
 ## Commands
 
 ```bash
-# Local development server (live reload)
+# Fast content preview, live reload — but NOT full fidelity (see below)
 npm run dev
 # or: myst start
 
-# Build static HTML for deployment
-npm run build
-# Pipeline: sed (iframe paths) → myst build --html → cp assets → node _plugins/inject-subnav.mjs
+# Full-fidelity LOCAL preview (build without BASE_URL + serve at :4000)
+npm run preview            # → http://localhost:4000
 
-# Serve the built site locally
-npx serve _build/html
+# Build static HTML for GitHub Pages deployment (BASE_URL=/monograph-blueprint)
+npm run build
+# build:html pipeline: sed (iframe paths) → myst build --html → cp assets → node _plugins/inject-subnav.mjs
+# build = BASE_URL=/monograph-blueprint npm run build:html
 
 # Initialize GitHub Pages CI (one-time setup)
 npm run init-gh-pages
 ```
 
+### ⚠️ `npm run dev` vs `npm run preview` — what renders where
+
+`myst start` (dev) is fast for editing prose, but it does **not** serve the
+`assets/` folder and does **not** run the post-build script. So the following
+appear ONLY in `npm run preview` (and the deployed build), never in `npm run dev`:
+
+- **Fonts** (`assets/fonts/*`), **content images** (`assets/images/*`), and
+  **iframes** (`assets/04_*/*.html`) — all 404 in dev; dev falls back to system
+  fonts and shows broken embeds.
+- **Injected features** from `_plugins/inject-subnav.mjs`: the clickable
+  breadcrumb (`DGB › … › Publication`), the **"In this chapter"** block, the
+  **search pill relocated above Chapter Navigation**, and the JS that **aligns
+  the chapter nav to the hero divider**. In dev the breadcrumb shows a
+  non-clickable CSS fallback, the nav uses a fixed `margin-top`, and search stays
+  in the header.
+
+**Always verify visual/design work with `npm run preview`, not `npm run dev`.**
+The reason `npx serve _build/html` (after plain `npm run build`) looks broken
+locally is the `BASE_URL=/monograph-blueprint` prefix — `preview` omits it so
+root-relative asset paths resolve.
+
 ### Sub-navigation injection (`_plugins/inject-subnav.mjs`)
 
-The right-side chapter nav shows each chapter's `<h2>`/`<h3>` section headings as
-nested sub-items (Figma `1.1. …` style). MyST sanitizes `<script>` tags from any
-markdown content (`parts.footer`, body HTML, `:::{raw}` directives), so the
-required JS cannot be authored through the normal content path.
+The right-side sidebar has two stacked blocks: a **"Chapter Navigation"** list
+(all chapters) and, beneath it, an **"In this chapter"** block listing the
+current page's `<h2>`/`<h3>` section headings. MyST sanitizes `<script>` tags
+from any markdown content (`parts.footer`, body HTML, `:::{raw}` directives), so
+the required JS cannot be authored through the normal content path.
 
 **How it works:** `_plugins/inject-subnav.mjs` runs as the last step of
-`npm run build`. It walks `_build/html/`, extracts the shallowest heading level
-present in each chapter's `<article>` (h2 if any, else h3), and writes a
-`<script>` block before `</body>` of every page containing:
+`npm run build`. For each page it walks `_build/html/`, extracts the shallowest
+heading level present in that page's own `<article>` (h2 if any, else h3), and
+writes a `<script>` block before `</body>` containing:
 
-1. `window.__DGB_SUBNAV = { "<slug>": [{ id, text }, ...], ... }` — the heading map
-2. A small runtime that finds the chapter `<a class="myst-toc-item">` links and
-   inserts `<a class="myst-toc-item dgb-toc-subitem">` siblings under each.
+1. `window.__DGB_PAGE_HEADINGS = [{ id, text }, ...]` — that page's headings
+2. A small runtime that appends a `<nav class="dgb-in-chapter">` block (header
+   "In this chapter" + `<a class="dgb-in-chapter-item">` links) into the sidebar
+   right after the chapter list (`.myst-primary-sidebar-toc`).
 
-Sub-item styling lives in [styles/main.css](styles/main.css) under `.dgb-toc-subitem`.
+Block styling lives in [styles/main.css](styles/main.css) under `.dgb-in-chapter`.
+The "Chapter Navigation" header is the `::before` on `.myst-toc`; the sidebar is
+anchored to the chapter-title line via `margin-top` on `.myst-primary-sidebar-pointer`.
 
-**Limitation:** sub-items only appear in the **production build**, not in
-`npm run dev`. To preview them locally:
+**Limitation:** the "In this chapter" block only appears in the **production
+build**, not in `npm run dev`. To preview it locally:
 ```bash
 npm run build && npx serve _build/html
 ```

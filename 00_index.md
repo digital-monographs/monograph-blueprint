@@ -12,17 +12,13 @@ github: https://github.com/digital-monographs/monograph-blueprint
 ---
 
 <div class="dgb-product-essentials">
-  <img class="dgb-product-cover" src="assets/images/Keck.png" alt="Book cover for Migration and HERitage">
+  <img class="dgb-product-cover" src="assets/images/Pawel.png" alt="Book cover">
   <div class="dgb-product-copy">
     <h1 class="dgb-product-title">Guidelines For Drafting Manuscripts</h1>
     <div class="dgb-product-meta">
       <div>
         <span class="dgb-meta-label">Author:</span>
         <span class="dgb-meta-value">Pawel Kaminski</span>
-      </div>
-      <div>
-        <span class="dgb-meta-label">Institute:</span>
-        <span class="dgb-meta-value">D2CH</span>
       </div>
       <div>
         <span class="dgb-meta-label">Language:</span>
@@ -32,56 +28,6 @@ github: https://github.com/digital-monographs/monograph-blueprint
         <span class="dgb-meta-label">First published:</span>
         <span class="dgb-meta-value">December 1, 2025</span>
       </div>
-    </div>
-  </div>
-</div>
-
-<div class="dgb-quickmetrics">
-  <div class="dgb-quicklinks">
-    <div class="dgb-box-title">Quick Links:</div>
-    <div class="dgb-quicklinks-list">
-      <a href="#" class="dgb-quicklink">Call for Papers
-        <svg width="16" height="16" viewBox="0 0 16 9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 4.5h13" stroke="#002850" stroke-width="1.5" stroke-linecap="round"/><path d="M10 1l4 3.5-4 3.5" stroke="#002850" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a href="#" class="dgb-quicklink">Submit Manuscript
-        <svg width="16" height="16" viewBox="0 0 16 9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 4.5h13" stroke="#002850" stroke-width="1.5" stroke-linecap="round"/><path d="M10 1l4 3.5-4 3.5" stroke="#002850" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a href="#" class="dgb-quicklink">Author Information
-        <svg width="16" height="16" viewBox="0 0 16 9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 4.5h13" stroke="#002850" stroke-width="1.5" stroke-linecap="round"/><path d="M10 1l4 3.5-4 3.5" stroke="#002850" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
-  </div>
-  <div class="dgb-metrics-box">
-    <div class="dgb-box-title">Metrics:</div>
-    <div class="dgb-metrics-content">
-      <div class="dgb-metrics-items">
-        <button class="dgb-metric-btn">
-          <img src="assets/icons/icon-impact-factor.svg" width="48" height="48" alt="Impact Factor">
-          <div class="dgb-metric-info">
-            <div class="dgb-metric-value">1.6</div>
-            <div class="dgb-metric-label">Impact Factor</div>
-          </div>
-        </button>
-        <button class="dgb-metric-btn">
-          <img src="assets/icons/icon-views.svg" width="48" height="48" alt="Views">
-          <div class="dgb-metric-info">
-            <div class="dgb-metric-value">2.3K</div>
-            <div class="dgb-metric-label">Views</div>
-          </div>
-        </button>
-        <button class="dgb-metric-btn">
-          <img src="assets/icons/icon-downloads.svg" width="48" height="48" alt="Downloads">
-          <div class="dgb-metric-info">
-            <div class="dgb-metric-value">1.8K</div>
-            <div class="dgb-metric-label">Downloads</div>
-          </div>
-        </button>
-        <img src="assets/icons/badge-altmetric.svg" width="72" height="48" alt="Altmetric score">
-        <img src="assets/icons/badge-dimensions.svg" width="72" height="48" alt="Dimensions citations">
-      </div>
-      <button class="dgb-metrics-toggle">Show details
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6l5 5 5-5" stroke="#002850" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
     </div>
   </div>
 </div>

@@ -5,8 +5,10 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "myst start",
-    "build": "sed -i -e 's|src=\"assets|src=\"..\/assets|g' 04_interactivity_in_docx.md && BASE_URL=/monograph-blueprint myst build --html && cp -r ./assets _build/html/assets && node _plugins/inject-subnav.mjs",
+    "dev": "HOST=0.0.0.0 myst start --keep-host --port 3000 --server-port 3100",
+    "build:html": "sed -i -e 's|src=\"assets|src=\"..\/assets|g' 04_interactivity_in_docx.md && myst build --html && cp -r ./assets _build/html/assets && node _plugins/inject-subnav.mjs",
+    "build": "BASE_URL=/monograph-blueprint npm run build:html",
+    "preview": "npm run build:html && npx serve _build/html -l 4000",
     "init-gh-pages": "myst init --gh-pages"
   },
   "author": "",
