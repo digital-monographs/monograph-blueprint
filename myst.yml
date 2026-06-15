@@ -20,5 +20,21 @@ project:
 site:
   options:
     folders: true
+    logo: assets/common/dgb-logo.svg
+    logo_url: https://www.degruyterbrill.com/
+    logo_alt: De Gruyter Brill
+    style: styles/main.css
+    hide_outline: true
+    hide_search: false
+  parts:
+    footer: |
+      <div class="dgb-site-footer-inner">
+        <span class="dgb-site-footer-copy">© 2026 De Gruyter Brill</span>
+        <nav class="dgb-site-footer-links" aria-label="Legal">
+          <a href="https://www.degruyterbrill.com/publishing/our-privacy-policy">Privacy Policy</a>
+          <a href="https://www.degruyterbrill.com/publishing/accessibility">Accessibility</a>
+          <a href="https://www.degruyterbrill.com/publishing/legal-notice">Legal Notice</a>
+        </nav>
+      </div>
   template: book-theme
 version: 1
